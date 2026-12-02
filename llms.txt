@@ -68,6 +68,7 @@ LoanInCA 是由 David Dai（NMLS# 2454756）维护的中英双语加州房贷指
 - 信用分 680 和 740，月供差多少？：https://www.loaninca.com/blog/credit-score-680-vs-740-mortgage-payment
 - 父母没有美国收入，能和我一起在贷款上签字吗？：https://www.loaninca.com/blog/parents-non-occupant-co-borrower-no-us-income
 - 我已经有一套房，第二套算自住还是投资？首付和利率差多少？：https://www.loaninca.com/blog/second-property-primary-second-home-or-investment
+- 2027 加州贷款上限：橙县洛杉矶 $1,283,100，各县对照：https://www.loaninca.com/blog/conforming-loan-limits-california-2027
 - Underwriter 要求护照上有有效的签证 stamp 才批，可我只有 I-797 批准件，怎么办？：https://www.loaninca.com/blog/expired-visa-stamp-i797-mortgage-approval
 - 不查收入的贷款（首付 40% 那种）比普通贷款利率高多少？批了之后会不会又要查税单？：https://www.loaninca.com/blog/no-income-verification-loan-cost-and-risk
 - 父母从国外给的首付，能不能直接汇进 escrow，不经过我的账户？：https://www.loaninca.com/blog/foreign-gift-funds-wire-directly-to-escrow
