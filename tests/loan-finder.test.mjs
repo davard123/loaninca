@@ -119,7 +119,7 @@ test('pending edit keeps contact and progress status visible while making result
   assert.equal(h.contact.hidden,false);assert.ok(h.el('leadStatus').textContent.includes('正在提交'));
   assert.ok(h.el('finderNotice').textContent.includes('等待本次请求结束'));assert.equal(h.el('generate').disabled,true);
   h.fetchCalls[0].resolve(ok);await p;
-  assert.equal(h.contact.hidden,false);assert.ok(h.el('leadStatus').textContent.includes('这份已生成'));
+  assert.equal(h.contact.hidden,false);assert.ok(h.el('leadSuccess').innerHTML.includes('已收到'));
   assert.equal(h.el('generate').disabled,false);assert.equal(h.el('leadSubmit').disabled,true);
 });
 test('pending regeneration and duplicate contact-handler calls cannot replace or resend snapshot',async()=>{
@@ -141,7 +141,7 @@ test('HTTP failure restores fields and allows only an explicit manual retry',asy
 test('network rejection with edited answers preserves status and requires regeneration before retry',async()=>{
   const h=harness();h.generate();const p=h.submit(true);h.edit(changed);h.fetchCalls[0].reject(new Error('OFFLINE fake outage'));await p;
   assert.equal(h.el('leadSubmit').disabled,true);assert.ok(h.el('leadStatus').textContent.includes('尚未确认'));
-  await h.submit(true);assert.equal(h.fetchCalls.length,1);assert.equal(h.contact.hidden,true); // never revealed by this test
+  await h.submit(true);assert.equal(h.fetchCalls.length,1);assert.equal(h.contact.hidden,false); // shown automatically after generation
   h.generate(changed);assert.equal(h.el('leadSubmit').disabled,false);
 });
 test('pre-disabled contact controls remain disabled after async settlement',async()=>{
@@ -168,12 +168,15 @@ test('raw exception details never appear in user-facing submission failure',asyn
 });
 test('successful mock acceptance keeps success even if analytics subsequently throws',async()=>{
   const h=harness();h.generate();const p=h.submit(true);h.trackThrows=true;h.fetchCalls[0].resolve(ok);await p;
-  assert.ok(h.el('leadStatus').textContent.startsWith('已提交'));assert.equal(h.el('leadSubmit').disabled,true);
+  assert.ok(h.el('leadSuccess').innerHTML.includes('已收到'));assert.equal(h.el('leadSubmit').disabled,true);
 });
 test('invalid numeric content that serializes empty cannot copy or submit a formerly blank amount',async()=>{
   const h=harness();h.generate();h.form.valid=false;h.edit({...valid,amount:''});
   assert.equal(h.el('copyResult').disabled,true);assert.equal(h.el('leadSubmit').disabled,true);
   await h.copy();await h.submit(true);assert.equal(h.clipboardCalls.length,0);assert.equal(h.fetchCalls.length,0);
+});
+test('generation reveals the contact form without an extra click',()=>{
+  const h=harness();assert.equal(h.contact.hidden,true);h.generate();assert.equal(h.contact.hidden,false);
 });
 test('optional analytics failure does not block generation or contact reveal',()=>{
   const h=harness();h.trackThrows=true;const r=h.generate(changed);h.reveal();
