@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:26:51.499Z",
+  "generated_at": "2026-12-17T22:31:38.255Z",
   "source": "FRED public CSV data",
   "fed_rates": [
     {
@@ -12,70 +12,70 @@
       "source_url": "https://fred.stlouisfed.org/series/FEDFUNDS",
       "notes": "Federal Funds Effective Rate",
       "id": "market-fed_funds_rate",
-      "last_updated": "2026-12-11T09:26:51.499Z"
+      "last_updated": "2026-12-17T22:31:38.255Z"
     },
     {
       "rate_type": "mortgage_30yr_fixed",
-      "rate_value": 7.23,
-      "previous_value": 7.21,
-      "change": 0.02,
-      "change_percent": 0.28,
-      "effective_date": "2026-12-10",
+      "rate_value": 7.15,
+      "previous_value": 7.23,
+      "change": -0.08,
+      "change_percent": -1.11,
+      "effective_date": "2026-12-17",
       "source_url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
       "notes": "30-Year Fixed Rate Mortgage Average",
       "id": "market-mortgage_30yr_fixed",
-      "last_updated": "2026-12-11T09:26:51.499Z"
+      "last_updated": "2026-12-17T22:31:38.255Z"
     },
     {
       "rate_type": "mortgage_15yr_fixed",
-      "rate_value": 6.51,
-      "previous_value": 6.5,
-      "change": 0.01,
-      "change_percent": 0.15,
-      "effective_date": "2026-12-10",
+      "rate_value": 6.55,
+      "previous_value": 6.51,
+      "change": 0.04,
+      "change_percent": 0.61,
+      "effective_date": "2026-12-17",
       "source_url": "https://fred.stlouisfed.org/series/MORTGAGE15US",
       "notes": "15-Year Fixed Rate Mortgage Average",
       "id": "market-mortgage_15yr_fixed",
-      "last_updated": "2026-12-11T09:26:51.499Z"
+      "last_updated": "2026-12-17T22:31:38.255Z"
     },
     {
       "rate_type": "treasury_10yr",
-      "rate_value": 4.92,
-      "previous_value": 5.01,
-      "change": -0.09,
-      "change_percent": -1.8,
-      "effective_date": "2026-12-09",
+      "rate_value": 4.9,
+      "previous_value": 4.84,
+      "change": 0.06,
+      "change_percent": 1.24,
+      "effective_date": "2026-12-16",
       "source_url": "https://fred.stlouisfed.org/series/DGS10",
       "notes": "10-Year Treasury Constant Maturity Rate",
       "id": "market-treasury_10yr",
-      "last_updated": "2026-12-11T09:26:51.499Z"
+      "last_updated": "2026-12-17T22:31:38.255Z"
     }
   ],
   "daily_rates": {
     "success": true,
-    "effective_date": "2026-12-10",
+    "effective_date": "2026-12-17",
     "rates": [
       {
         "id": "daily-market-30yr",
         "rate_name": "30 Year Fixed",
         "rate_name_cn": "30 年固定利率",
-        "rate_value": 7.23,
-        "apr": 7.23,
+        "rate_value": 7.15,
+        "apr": 7.15,
         "category": "market",
         "display_order": 1,
-        "effective_date": "2026-12-10",
-        "created_at": "2026-12-11T09:26:51.499Z"
+        "effective_date": "2026-12-17",
+        "created_at": "2026-12-17T22:31:38.255Z"
       },
       {
         "id": "daily-market-15yr",
         "rate_name": "15 Year Fixed",
         "rate_name_cn": "15 年固定利率",
-        "rate_value": 6.51,
-        "apr": 6.51,
+        "rate_value": 6.55,
+        "apr": 6.55,
         "category": "market",
         "display_order": 2,
-        "effective_date": "2026-12-10",
-        "created_at": "2026-12-11T09:26:51.499Z"
+        "effective_date": "2026-12-17",
+        "created_at": "2026-12-17T22:31:38.255Z"
       },
       {
         "id": "daily-market-fedfunds",
@@ -86,18 +86,18 @@
         "category": "benchmark",
         "display_order": 3,
         "effective_date": "2026-11-01",
-        "created_at": "2026-12-11T09:26:51.499Z"
+        "created_at": "2026-12-17T22:31:38.255Z"
       },
       {
         "id": "daily-market-10yr",
         "rate_name": "10 Year Treasury",
         "rate_name_cn": "10 年国债收益率",
-        "rate_value": 4.92,
+        "rate_value": 4.9,
         "apr": null,
         "category": "benchmark",
         "display_order": 4,
-        "effective_date": "2026-12-09",
-        "created_at": "2026-12-11T09:26:51.499Z"
+        "effective_date": "2026-12-16",
+        "created_at": "2026-12-17T22:31:38.255Z"
       }
     ]
   }
