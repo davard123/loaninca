@@ -69,15 +69,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
       if (!validation.ok) {
         return Response.json({ success: false, error: validation.error }, { status: 400 });
       }
-      if (validation.spam) {
-        return Response.json({ success: true });
-      }
+      // 疑似推销不再悄悄丢掉：照存 D1（internal_note 写原因）、照发 Telegram（开头标出来），只是不发自动回复。
+      // 访客看到的结果和真客户一样。
+      const suspectedSpam = validation.spam;
+      const spamNote = suspectedSpam ? '疑似推销：' + validation.spamReasons.join('；') : '';
       Object.assign(data, validation.lead);
 
       const id = 'lead-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
       await env.DB.prepare(`
-        INSERT INTO leads (id, name, phone, email, inquiry_type, loan_amount, note, source_url, utm_source, utm_medium, utm_campaign, status, created_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', datetime('now'))
+        INSERT INTO leads (id, name, phone, email, inquiry_type, loan_amount, note, internal_note, source_url, utm_source, utm_medium, utm_campaign, status, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', datetime('now'))
       `).bind(
         id,
         data.name || '',
@@ -86,6 +87,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         data.inquiry_type || '',
         data.loan_amount || '',
         data.note || '',
+        spamNote || null,
         data.source_url || '',
         data.utm_source || '',
         data.utm_medium || '',
@@ -102,7 +104,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
         note: data.note || '无'
       };
 
-      const telegramMsg = `🎉 新客户咨询
+      const spamHeader = suspectedSpam
+        ? `🚫 疑似推销（${validation.spamReasons.join('；')}）\n已存档，没发自动回复邮件。如果其实是真客户，请直接联系。\n\n`
+        : '';
+      const telegramMsg = spamHeader + `🎉 新客户咨询
 
 姓名：${leadData.name}
 电话：${leadData.phone}
@@ -151,7 +156,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
       }
 
       // Send auto-reply email if client provided an email address
-      if (data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) && env.RESEND_API_KEY) {
+      if (!suspectedSpam && data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) && env.RESEND_API_KEY) {
         const sendAutoReply = async () => {
           const inquiryType = escapeHtml(leadData.inquiry_type || '房贷咨询')
           const loanAmount = leadData.loan_amount ? `<br>贷款金额：${escapeHtml(leadData.loan_amount)}` : ''

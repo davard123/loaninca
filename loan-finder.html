@@ -5,6 +5,7 @@ const sendButton=document.getElementById('sendResult'), copyButton=document.getE
 const submitButton=document.getElementById('leadSubmit'), generateButton=form.querySelector('button[type="submit"]');
 const notice=document.getElementById('finderNotice'), leadStatus=document.getElementById('leadStatus'), leadSuccess=document.getElementById('leadSuccess');
 const questionNames=['goal','income','status','credit','amount','down','property'];
+const pageOpenedAt=Date.now(); // 提交用时：后台据此给太快的提交加「疑似推销」标记，不拦提交
 let summary='', generatedAnswers=null, leadPending=false, leadSubmitted=false, copyPending=false, leadStartedTracked=false;
 function markLeadStarted(){if(leadStartedTracked)return;leadStartedTracked=true;trackSafely('lead_started',{source:'loan_finder'});}
 
@@ -103,7 +104,8 @@ contactForm.addEventListener('submit',async e=>{
     source_url:location.origin+location.pathname,
     utm_source:query.get('utm_source')||'',
     utm_medium:query.get('utm_medium')||'',
-    utm_campaign:query.get('utm_campaign')||''
+    utm_campaign:query.get('utm_campaign')||'',
+    elapsed_ms:String(Date.now()-pageOpenedAt)
   };
   const controls=[...contactForm.querySelectorAll('input, select, button')].map(control=>[control,control.disabled]);
   leadPending=true;

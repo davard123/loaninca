@@ -107,7 +107,7 @@ test('invalid contact form is not sent in the mocked handler',async()=>{
 test('payload captured before contact controls are frozen and schema stays unchanged',async()=>{
   const h=harness();const r=h.generate(changed);h.reveal();const p=h.submit(true);
   assert.equal(h.fetchCalls.length,1);const request=h.fetchCalls[0];
-  assert.deepEqual(Object.keys(request.payload),['website','name','phone','email','inquiry_type','note','source_url','utm_source','utm_medium','utm_campaign']);
+  assert.deepEqual(Object.keys(request.payload),['website','name','phone','email','inquiry_type','note','source_url','utm_source','utm_medium','utm_campaign','elapsed_ms']);
   assert.equal(request.payload.name,'OFFLINE TEST');assert.equal(request.payload.email,'test@example.invalid');
   assert.equal(request.payload.note,r.summary+'\n首选方式：Email');
   assert.equal(request.url,'/api/leads');assert.equal(request.init.method,'POST');

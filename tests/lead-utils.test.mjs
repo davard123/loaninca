@@ -19,10 +19,11 @@ test('validateLead accepts a normalized contact submission', () => {
   assert.equal(result.lead.note, 'hello world');
 });
 
-test('validateLead silently accepts honeypot submissions as spam', () => {
+test('validateLead flags (not drops) honeypot submissions', () => {
   const result = validateLead({ website: 'https://spam.invalid', name: 'Bot', phone: '123' });
   assert.equal(result.ok, true);
   assert.equal(result.spam, true);
+  assert.ok(result.spamReasons.length > 0);
 });
 
 test('validateLead rejects missing or malformed contact details', () => {
